@@ -1,0 +1,25 @@
+services:
+  asterisk:
+    build: .
+    container_name: retro-smarthome
+    restart: unless-stopped
+
+    environment:
+      # HTTP endpoint called when a number is dialed.
+      # Use host.docker.internal to reach services on the host (e.g. Node-RED).
+      - PUSH_URI=http://host.docker.internal:1880/rotary
+
+    network_mode: host   # easiest for SIP/RTP; swap for bridge if preferred
+    # If you prefer bridge networking, comment out network_mode above and
+    # uncomment the ports block below:
+    # ports:
+    #   - "5060:5060/udp"
+    #   - "5060:5060/tcp"
+    #   - "10000-10100:10000-10100/udp"
+
+    volumes:
+      # Persist Asterisk logs
+      - asterisk-logs:/var/log/asterisk
+
+volumes:
+  asterisk-logs:
